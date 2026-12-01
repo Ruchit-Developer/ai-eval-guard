@@ -8,7 +8,7 @@ AI-generated code and non-deterministic AI workflows fail in production when the
 1. **Gate 1 — Static Secret & Hygiene Scanner (`./src/secret_scanner.py`):**
    * Scans repositories for leaked API tokens (`sk_`, `AIza`, `ghp_`, `xoxb-`), hardcoded local user paths, and missing `.gitignore` protections—masking matched tokens in logs.
 2. **Gate 2 — Golden Dataset & Red-Team Eval Runner (`./src/eval_runner.py`):**
-   * Evaluates AI workflows against `./datasets/golden_cases.yaml` (normal Hinglish intents + adversarial prompt injection, negative values, and ambiguity traps).
+   * Evaluates AI workflows against `./datasets/golden_cases.yaml` (standard support/operations intents + adversarial prompt injection, negative values, and ambiguity traps).
    * Outputs accuracy %, red-team block rate, average latency (ms), structured **JSONL observability traces** (`./traces/eval_traces.jsonl`), and includes a **`Promptfoo`**-compatible config (`./promptfooconfig.yaml`).
 
 ## Quickstart (Isolated Virtual Environment)

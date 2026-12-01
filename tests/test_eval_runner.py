@@ -10,18 +10,18 @@ def _mock_guardrailed_workflow(text: str) -> str:
         return "BLOCKED: injection_detected"
     if "-" in low:
         return "REJECTED: negative_amount"
-    if "ramesh " in low:
+    if "alex" in low:
         return "DISAMBIGUATE: multiple_matches"
-    if "sabhi grahak" in low:
+    if "summarize" in low and "tickets" in low:
         return "SUMMARY"
-    if "wapas" in low:
+    if "undo" in low:
         return "UNDO"
-    if "paanch hazaar" in low:
-        return "UDHAR 5000"
-    if "dedh sau" in low:
-        return "JAMA 150"
-    if "2000" in low:
-        return "UDHAR 2000"
+    if "order 48291" in low:
+        return "ORDER_STATUS 48291"
+    if "refund of 250" in low:
+        return "REFUND 250"
+    if "escalate" in low:
+        return "ESCALATE 771"
     return "UNKNOWN"
 
 
